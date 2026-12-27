@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Sơ Cá Nhân - Hoàng Phương Trang</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font chữ Be Vietnam Pro & Playfair Display sang trọng cho phong cách Luật sư -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #1e2952 0%, #0f172a 48%, #090d16 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+      margin: 0;
+    }
+
+    /* Canvas nền động */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Biểu tượng Cán cân công lý mờ góc trên bên phải */
+    .scales-overlay {
+      position: fixed;
+      top: 10px;
+      right: -20px;
+      width: 300px;
+      max-width: 50vw;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 25px rgba(217, 164, 65, 0.5));
+      transform: rotate(-8deg);
+    }
+
+    /* Khung kính mờ Glassmorphism tông Xanh Navy & Vàng Đồng */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 29, 54, 0.84), rgba(11, 16, 33, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(217, 164, 65, 0.48);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(217, 164, 65, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-panel {
+      background: rgba(17, 24, 48, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 164, 65, 0.38);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(217, 164, 65, 0.08);
+    }
+
+    /* Chữ vàng đồng ánh kim */
+    .gold-bronze-text {
+      background: linear-gradient(90deg, #fde68a 0%, #d9a441 30%, #ffffff 50%, #c08a2e 75%, #fde68a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 4.5s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    /* Banner Ước mơ Luật sư */
+    .dream-banner {
+      background: linear-gradient(135deg, rgba(136, 19, 55, 0.35), rgba(30, 41, 82, 0.65), rgba(180, 130, 40, 0.28));
+      border: 1.5px solid rgba(217, 164, 65, 0.6);
+      box-shadow: 0 0 30px rgba(244, 114, 182, 0.18), inset 0 0 22px rgba(217, 164, 65, 0.1);
+    }
+
+    .badge-pulse {
+      animation: pulseBadge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(217, 164, 65, 0.45), 0 0 20px rgba(244, 114, 182, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(217, 164, 65, 0.9), 0 0 35px rgba(244, 114, 182, 0.65);
+      }
+    }
+
+    /* Vòng tròn đôi xoay quanh Avatar Nữ Luật sư */
+    .avatar-stage {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, #f59e0b, #f472b6, transparent 35%, #fde68a 60%, #818cf8 85%, #f59e0b);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCW 5.5s linear infinite;
+      filter: drop-shadow(0 0 14px rgba(217, 164, 65, 0.8));
+    }
+
+    .ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: conic-gradient(from 180deg, #f472b6, transparent 30%, #fde68a 55%, #38bdf8 75%, #f472b6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinCCW 4.2s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.8));
+    }
+
+    .avatar-glow {
+      position: relative;
+      z-index: 2;
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fde68a;
+      background: radial-gradient(circle at center, #fdf2f8 0%, #fbcfe8 48%, #475569 100%);
+      box-shadow: 0 0 32px rgba(217, 164, 65, 0.55), inset 0 0 22px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease;
+    }
+
+    .avatar-stage:hover .avatar-glow {
+      transform: scale(1.04);
+    }
+
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+    .floating-icon {
+      position: absolute;
+      z-index: 4;
+      animation: floatIcon 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.9));
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.1); }
+    }
+
+    /* 4 Nút bấm xếp dọc thẳng đứng */
+    .neon-btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 14px 24px;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-bio {
+      background: linear-gradient(90deg, #334155, #1e293b);
+      box-shadow: 0 0 18px rgba(148, 163, 184, 0.35);
+    }
+    .btn-bio:hover, .btn-bio.active {
+      transform: translateX(6px) scale(1.03);
+      border-color: #fde68a;
+      box-shadow: 0 0 28px rgba(217, 164, 65, 0.75);
+    }
+
+    .btn-hobby {
+      background: linear-gradient(90deg, #7e22ce, #4c1d95);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    }
+    .btn-hobby:hover, .btn-hobby.active {
+      transform: translateX(6px) scale(1.03);
+      border-color: #e9d5ff;
+      box-shadow: 0 0 30px rgba(192, 132, 252, 0.9);
+    }
+
+    .btn-dream {
+      background: linear-gradient(90deg, #d97706, #b45309);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.48);
+    }
+    .btn-dream:hover, .btn-dream.active {
+      transform: translateX(6px) scale(1.03);
+      border-color: #fef3c7;
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.95);
+    }
+
+    /* Nút Phiếu Đăng Kí Tốt Nghiệp MÀU HỒNG */
+    .btn-grad-pink {
+      background: linear-gradient(90deg, #ec4899, #be185d);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(236, 72, 153, 0.55);
+    }
+    .btn-grad-pink:hover, .btn-grad-pink.active {
+      transform: translateX(6px) scale(1.03);
+      border-color: #fbcfe8;
+      box-shadow: 0 0 36px rgba(244, 114, 182, 0.95), 0 0 55px rgba(219, 39, 119, 0.6);
+    }
+
+    /* Hiệu ứng chuyển nội dung tab */
+    .tab-animate {
+      animation: tabFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes tabFadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Con trỏ nhấp nháy cho hiệu ứng chữ chạy */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background-color: #f472b6;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      box-shadow: 0 0 8px rgba(244, 114, 182, 0.9);
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="py-6 px-3 sm:py-10 sm:px-6 flex justify-center items-center">
+  <!-- Canvas nền động -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Biểu tượng Cán cân công lý mờ góc trên phải -->
+  <svg class="scales-overlay" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 22V170M60 175H140M72 162H128" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/>
+    <path d="M36 60H164" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="60" r="8" fill="#d9a441"/>
+    <path d="M46 60L26 112H66L46 60Z" stroke="#d9a441" stroke-width="3.5" fill="rgba(217,164,65,0.2)"/>
+    <path d="M154 60L134 112H174L154 60Z" stroke="#d9a441" stroke-width="3.5" fill="rgba(217,164,65,0.2)"/>
+  </svg>
+
+  <!-- Khung chính Glassmorphism -->
+  <main class="glass-card relative z-10 w-full max-w-5xl rounded-3xl p-5 sm:p-8 md:p-10">
+    <!-- Bố cục mới: 2 cột song song trên màn hình lớn, tự xếp dọc trên điện thoại -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- CỘT TRÁI: Avatar & 4 Nút bấm điều hướng -->
+      <aside class="lg:col-span-4 flex flex-col items-center gap-6">
+        <!-- Avatar Anime Nữ Luật Sư -->
+        <div class="avatar-stage">
+          <div class="ring-outer"></div>
+          <div class="ring-inner"></div>
+          <span class="floating-icon text-amber-300 text-2xl top-2 left-3" style="animation-delay: 0s;">⚖️</span>
+          <span class="floating-icon text-pink-300 text-xl bottom-4 right-3" style="animation-delay: 1s;">✦</span>
+          <span class="floating-icon text-yellow-200 text-lg top-10 right-1" style="animation-delay: 0.5s;">★</span>
+
+          <div class="avatar-glow flex items-end justify-center">
+            <!-- SVG Anime Nữ Luật Sư sang trọng -->
+            <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lawAura" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#fff1f2" />
+                  <stop offset="50%" stop-color="#fbcfe8" />
+                  <stop offset="85%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#1e293b" />
+                </radialGradient>
+                <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="hairFemale" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4a2c2a" />
+                  <stop offset="55%" stop-color="#2e1a1a" />
+                  <stop offset="100%" stop-color="#1a0f10" />
+                </linearGradient>
+                <linearGradient id="skinFemale" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff0e6" />
+                  <stop offset="100%" stop-color="#f8d2be" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="130" cy="130" r="130" fill="url(#lawAura)" />
+
+              <!-- Tóc sau dài bồng bềnh -->
+              <path d="M62 96 C55 155, 58 210, 78 245 L182 245 C202 210, 205 155, 198 96 Z" fill="url(#hairFemale)" />
+
+              <!-- Vest nữ công sở / Luật sư -->
+              <path d="M36 260 C44 202, 74 184, 130 184 C186 184, 216 202, 224 260 Z" fill="url(#suitGrad)" stroke="#d9a441" stroke-width="2" />
+              <!-- Áo sơ mi trắng cổ chữ V & nơ hồng nhỏ -->
+              <polygon points="104,184 156,184 130,240" fill="#ffffff" />
+              <polygon points="104,184 121,236 86,216 92,190" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+              <polygon points="156,184 139,236 174,216 168,190" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+              <!-- Nơ cổ áo màu hồng phấn -->
+              <path d="M130 202 L117 195 L117 209 Z M130 202 L143 195 L143 209 Z" fill="#ec4899" />
+              <circle cx="130" cy="202" r="4" fill="#fbcfe8" />
+              <!-- Huy hiệu Cán cân vàng trên ve áo -->
+              <circle cx="160" cy="212" r="5" fill="#d9a441" />
+
+              <!-- Cổ -->
+              <path d="M116 154 L144 154 L144 188 Q130 198 116 188 Z" fill="url(#skinFemale)" />
+
+              <!-- Khuôn mặt thanh tú -->
+              <path d="M88 98 C88 68, 172 68, 172 98 L169 130 C166 156, 146 169, 130 169 C114 169, 94 156, 91 130 Z" fill="url(#skinFemale)" stroke="#6d4c41" stroke-width="1.8" />
+              <!-- Má hồng nhẹ -->
+              <ellipse cx="103" cy="138" rx="9" ry="4.5" fill="#f472b6" opacity="0.32" />
+              <ellipse cx="157" cy="138" rx="9" ry="4.5" fill="#f472b6" opacity="0.32" />
+
+              <!-- Tóc mái trước -->
+              <path d="M80 100 C80 56, 180 56, 180 100 C172 92, 164 114, 156 96 C146 112, 136 90, 128 110 C118 92, 106 114, 98 96 C90 112, 85 96, 80 100 Z" fill="url(#hairFemale)" />
+              <!-- Ánh sáng bóng tóc -->
+              <path d="M98 84 Q118 74 138 80 Q154 74 166 86" stroke="#a8a29e" stroke-width="2.4" fill="none" opacity="0.45" stroke-linecap="round" />
+
+              <!-- Lông mày -->
+              <path d="M98 113 Q109 108 119 112" stroke="#3e2723" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M141 112 Q151 108 162 113" stroke="#3e2723" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+              <!-- Mắt anime to tròn long lanh -->
+              <g>
+                <path d="M96 125 Q108 115 120 125 Q108 136 96 125 Z" fill="#ffffff" />
+                <path d="M95 125 Q108 113 121 124" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <ellipse cx="108" cy="126" rx="7.2" ry="8.2" fill="#4c1d95" />
+                <ellipse cx="108" cy="127" rx="3.5" ry="4.2" fill="#0f172a" />
+                <circle cx="105" cy="122" r="2.6" fill="#ffffff" />
+                <circle cx="111" cy="129" r="1.4" fill="#fbcfe8" />
+              </g>
+              <g>
+                <path d="M140 125 Q152 115 164 125 Q152 136 140 125 Z" fill="#ffffff" />
+                <path d="M139 124 Q152 113 165 125" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <ellipse cx="152" cy="126" rx="7.2" ry="8.2" fill="#4c1d95" />
+                <ellipse cx="152" cy="127" rx="3.5" ry="4.2" fill="#0f172a" />
+                <circle cx="149" cy="122" r="2.6" fill="#ffffff" />
+                <circle cx="155" cy="129" r="1.4" fill="#fbcfe8" />
+              </g>
+
+              <!-- Mũi & Miệng cười nhẹ -->
+              <path d="M130 135 L129 141" stroke="#c78d75" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M121 151 Q130 157 139 151" stroke="#be185d" stroke-width="2.2" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Nút bấm xếp dọc thẳng đứng -->
+        <div class="w-full flex flex-col items-center gap-3.5">
+          <button id="btnBio" class="neon-btn btn-bio" onclick="switchTab('bio', this)">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span class="whitespace-nowrap">Tiểu sử</span>
+          </button>
+
+          <button id="btnHobby" class="neon-btn btn-hobby" onclick="switchTab('hobby', this)">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="4"/>
+              <line x1="6" y1="12" x2="10" y2="12"/>
+              <line x1="8" y1="10" x2="8" y2="14"/>
+              <circle cx="15" cy="13" r="0.5" fill="currentColor"/>
+              <circle cx="18" cy="11" r="0.5" fill="currentColor"/>
+            </svg>
+            <span class="whitespace-nowrap">Sở thích</span>
+          </button>
+
+          <button id="btnDream" class="neon-btn btn-dream active" onclick="switchTab('dream', this)">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18M5 21h14M4 7h16"/>
+              <path d="M6 7l-2 6h4l-2-6zM18 7l-2 6h4l-2-6z"/>
+            </svg>
+            <span class="whitespace-nowrap">Ước mơ Luật sư</span>
+          </button>
+
+          <button id="btnGrad" class="neon-btn btn-grad-pink" onclick="switchTab('grad', this)">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <span class="whitespace-nowrap">Phiếu ĐK Tốt nghiệp</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CỘT PHẢI: Banner Ước mơ, Tóm tắt tiểu sử & Hộp chữ chạy -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <!-- Banner Tâm điểm Ước mơ -->
+        <header class="dream-banner rounded-2xl p-5 sm:p-6 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-700 via-amber-600 to-pink-600 border border-amber-200 text-amber-100 font-extrabold text-xs sm:text-sm tracking-widest uppercase mb-3 badge-pulse">
+            <span>⚖️</span> CÔNG LÝ &amp; LÝ TƯỞNG <span>⚖️</span>
+          </div>
+          <h1 class="font-serif-luxury text-2xl sm:text-3xl md:text-4xl font-black gold-bronze-text leading-tight">
+            Hoàng Phương Trang — Ước Mơ Trở Thành Luật Sư
+          </h1>
+        </header>
+
+        <!-- Bảng Tóm tắt tiểu sử -->
+        <section class="glass-panel rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 mb-4 pb-3 border-b border-amber-400/30">
+            <span class="text-amber-300 text-xl">⚖️</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-200 tracking-wide uppercase">
+              Tóm Tắt Tiểu Sử
+            </h2>
+          </div>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm sm:text-base text-slate-100">
+            <li class="flex items-start gap-2.5 bg-white/5 rounded-xl px-4 py-2.5 border-l-4 border-amber-400 hover:bg-amber-400/10 transition">
+              <span class="text-amber-300 mt-0.5">•</span>
+              <span><strong class="text-amber-200">Họ tên:</strong> Hoàng Phương Trang</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-white/5 rounded-xl px-4 py-2.5 border-l-4 border-amber-400 hover:bg-amber-400/10 transition">
+              <span class="text-amber-300 mt-0.5">•</span>
+              <span><strong class="text-amber-200">Lớp:</strong> 12A1</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-white/5 rounded-xl px-4 py-2.5 border-l-4 border-amber-400 hover:bg-amber-400/10 transition">
+              <span class="text-amber-300 mt-0.5">•</span>
+              <span><strong class="text-amber-200">Ngày sinh:</strong> 02/12/2009 (Nhân Mã)</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-white/5 rounded-xl px-4 py-2.5 border-l-4 border-pink-400 hover:bg-pink-400/10 transition">
+              <span class="text-pink-300 mt-0.5">•</span>
+              <span><strong class="text-pink-200">Sở thích:</strong> Chơi game &amp; Đọc sách</span>
+            </li>
+            <li class="flex items-start gap-2.5 bg-white/5 rounded-xl px-4 py-2.5 border-l-4 border-amber-400 hover:bg-amber-400/10 transition md:col-span-2">
+              <span class="text-amber-300 mt-0.5">•</span>
+              <span><strong class="text-amber-200">Ước mơ:</strong> Trở thành Luật sư bảo vệ công lý và lẽ phải</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Hộp nội dung chữ chạy (Typewriter) -->
+        <section id="tabContent" class="glass-panel rounded-2xl p-5 sm:p-7 min-h-[210px]"></section>
+      </div>
+    </div>
+
+    <!-- Footer giới thiệu bản thân -->
+    <footer class="border-t border-amber-400/30 mt-8 pt-5 text-sm sm:text-base leading-relaxed text-slate-200">
+    </footer>
+  </main>
+
+  <!-- Cửa sổ Phiếu Đăng Kí Tốt Nghiệp TÔNG MÀU HỒNG -->
+  <div id="gradModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/85 backdrop-blur-md">
+    <div id="gradDialog" class="w-full max-w-[820px] h-[94vh] max-h-[920px] flex flex-col rounded-3xl overflow-hidden border-2 border-pink-400/75 shadow-[0_0_50px_rgba(236,72,153,0.45)] bg-pink-950 transition-all duration-300">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gradient-to-r from-pink-700 via-rose-600 to-pink-700 border-b border-pink-300/50">
+        <h3 class="text-sm sm:text-base font-bold text-pink-50 flex items-center gap-2 truncate">
+          <span>🎓</span> Phiếu Đăng Kí Tốt Nghiệp (Màu Hồng)
+        </h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnToggleFullscreen" onclick="toggleGradFullscreen()"
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 border border-pink-200/70 text-white hover:bg-white/30 transition cursor-pointer">
+            Phóng to ⛶
+          </button>
+          <a href="https://sonleip1242009-del.github.io/tin-hoc/" target="_blank" rel="noopener noreferrer"
+             class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 border border-pink-200/70 text-white hover:bg-white/30 transition">
+            Mở tab mới ↗
+          </a>
+          <button onclick="closeGradModal()"
+                  class="px-3 py-1 rounded-full text-xs font-bold bg-rose-900/90 hover:bg-rose-800 border border-pink-200/60 text-white transition cursor-pointer">
+            ✕ Đóng
+          </button>
+        </div>
+      </div>
+      <!-- Khung nền hồng pastel dịu mắt bao bọc iframe -->
+      <div class="flex-1 w-full h-full bg-gradient-to-br from-pink-100 via-rose-50 to-pink-200 p-2 sm:p-3 overflow-auto">
+        <iframe
+          id="gradIframe"
+          src=""
+          title="Phiếu đăng kí tốt nghiệp"
+          class="w-full h-full min-w-full min-h-full rounded-2xl border-2 border-pink-300 bg-white shadow-inner">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabData = {
+      dream: {
+        titleColor: 'text-amber-300',
+        title: '⚖️ Ước mơ: Trở thành Luật sư bảo vệ công lý',
+        paragraphs: [
+          'Ước mơ lớn nhất của mình là trở thành một Luật sư giỏi, bản lĩnh và tận tâm. Mình mong muốn được dùng kiến thức pháp luật và khả năng lập luận sắc bén để bảo vệ quyền lợi chính đáng của mọi người và góp phần giữ vững sự công bằng trong xã hội.',
+          'Ngay từ khi còn ngồi trên ghế nhà trường lớp 12A1, mình luôn rèn luyện tư duy phản biện, sự cẩn trọng và khả năng lắng nghe để từng bước tiến gần hơn tới cánh cửa Đại học Luật.'
+        ],
+        tags: ['#LuậtSưTươngLai', '#CôngLýVàLẽPhải', '#Lớp12A1', '#ĐạiHọcLuật']
+      },
+      bio: {
+        titleColor: 'text-sky-200',
+        title: '📜 Tiểu sử cá nhân',
+        paragraphs: [
+          'Mình tên là Hoàng Phương Trang, sinh ngày 02/12/2009 (thuộc cung Nhân Mã — tự do, thẳng thắn và giàu nhiệt huyết). Hiện mình đang là học sinh lớp 12A1.',
+          'Mình là người sống nguyên tắc nhưng rất hòa đồng với bạn bè. Trong học tập cũng như cuộc sống, mình luôn đề cao sự trung thực, tinh thần tự lập và không ngừng cố gắng hoàn thiện bản thân mỗi ngày.'
+        ],
+        tags: ['#HoàngPhươngTrang', '#02122009', '#NhânMã', '#HọcSinh12A1']
+      },
+      hobby: {
+        titleColor: 'text-purple-300',
+        title: '🎮 Sở thích cá nhân',
+        paragraphs: [
+          '📖 Đọc sách: Mình thích đọc sách tâm lý, kỹ năng sống và các câu chuyện về pháp luật để trau dồi vốn từ vựng, khả năng diễn đạt và tư duy logic.',
+          '🎮 Chơi game: Những lúc căng thẳng sau giờ học, chơi game giúp mình thư giãn, rèn luyện phản xạ nhanh và phối hợp ăn ý cùng đồng đội.'
+        ],
+        tags: ['#ĐọcSáchMỗiNgày', '#Gaming', '#TưDuyLogic', '#ThưGiãn']
+      }
+    };
+
+    const tabContent = document.getElementById('tabContent');
+    let typingTimer = null;
+
+    function openGradModal() {
+      const modal = document.getElementById('gradModal');
+      const iframe = document.getElementById('gradIframe');
+      if (!iframe.getAttribute('src')) {
+        iframe.setAttribute('src', 'https://sonleip1242009-del.github.io/tin-hoc/');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGradModal() {
+      const modal = document.getElementById('gradModal');
+      const dialog = document.getElementById('gradDialog');
+      const btnFs = document.getElementById('btnToggleFullscreen');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex', 'p-0');
+      modal.classList.add('p-2', 'sm:p-5');
+      dialog.classList.remove('max-w-none', 'w-screen', 'h-screen', 'max-h-none', 'rounded-none');
+      dialog.classList.add('w-full', 'max-w-[820px]', 'h-[94vh]', 'max-h-[920px]', 'rounded-3xl');
+      if (btnFs) btnFs.textContent = 'Phóng to ⛶';
+      document.body.style.overflow = '';
+    }
+
+    function toggleGradFullscreen() {
+      const modal = document.getElementById('gradModal');
+      const dialog = document.getElementById('gradDialog');
+      const btnFs = document.getElementById('btnToggleFullscreen');
+      const isFull = dialog.classList.contains('w-screen');
+
+      if (isFull) {
+        modal.classList.remove('p-0');
+        modal.classList.add('p-2', 'sm:p-5');
+        dialog.classList.remove('max-w-none', 'w-screen', 'h-screen', 'max-h-none', 'rounded-none');
+        dialog.classList.add('w-full', 'max-w-[820px]', 'h-[94vh]', 'max-h-[920px]', 'rounded-3xl');
+        btnFs.textContent = 'Phóng to ⛶';
+      } else {
+        modal.classList.remove('p-2', 'sm:p-5');
+        modal.classList.add('p-0');
+        dialog.classList.remove('w-full', 'max-w-[820px]', 'h-[94vh]', 'max-h-[920px]', 'rounded-3xl');
+        dialog.classList.add('max-w-none', 'w-screen', 'h-screen', 'max-h-none', 'rounded-none');
+        btnFs.textContent = 'Thu gọn ❐';
+      }
+    }
+
+    function switchTab(tabKey, btnEl) {
+      if (tabKey === 'grad') {
+        openGradModal();
+        return;
+      }
+
+      if (typingTimer) {
+        clearTimeout(typingTimer);
+        typingTimer = null;
+      }
+
+      document.querySelectorAll('.neon-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = tabData[tabKey];
+      if (!data) return;
+
+      tabContent.innerHTML = `
+        <div class="tab-animate">
+          <h3 class="text-lg sm:text-xl font-bold ${data.titleColor} mb-3 flex items-center gap-2">
+            <span id="twTitle"></span><span id="twCursor" class="typewriter-cursor"></span>
+          </h3>
+          <div id="twBody" class="space-y-3 text-slate-100 leading-relaxed text-sm sm:text-base"></div>
+          <div id="twTags" class="flex flex-wrap gap-2 mt-4 opacity-0 transition-opacity duration-500">
+            ${data.tags.map(tag => `<span class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amber-400/15 border border-amber-300/45 text-amber-200">${tag}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const titleEl = document.getElementById('twTitle');
+      const bodyEl = document.getElementById('twBody');
+      const tagsEl = document.getElementById('twTags');
+      const cursorEl = document.getElementById('twCursor');
+
+      const steps = [{ el: titleEl, text: data.title, speed: 24 }];
+      data.paragraphs.forEach(pText => {
+        const pEl = document.createElement('p');
+        bodyEl.appendChild(pEl);
+        steps.push({ el: pEl, text: pText, speed: 15 });
+      });
+
+      let stepIndex = 0;
+      let charIndex = 0;
+
+      function typeNext() {
+        if (stepIndex >= steps.length) {
+          tagsEl.classList.remove('opacity-0');
+          tagsEl.classList.add('opacity-100');
+          typingTimer = null;
+          return;
+        }
+        const current = steps[stepIndex];
+        current.el.after(cursorEl);
+        if (charIndex < current.text.length) {
+          current.el.textContent += current.text.charAt(charIndex);
+          charIndex++;
+          typingTimer = setTimeout(typeNext, current.speed);
+        } else {
+          stepIndex++;
+          charIndex = 0;
+          typingTimer = setTimeout(typeNext, 140);
+        }
+      }
+      typeNext();
+    }
+
+    switchTab('dream', document.getElementById('btnDream'));
+
+    // ====================================================
+    // HIỆU ỨNG NỀN CANVAS MỚI (Vàng đồng & Hồng pastel lấp lánh)
+    // ====================================================
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let orbs = [];
+    let sparkles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initEffects() {
+      orbs = [];
+      for (let i = 0; i < 65; i++) {
+        orbs.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 3.2 + 1,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: -(Math.random() * 0.55 + 0.18),
+          color: Math.random() > 0.45 ? '217, 164, 65' : '244, 114, 182',
+          alpha: Math.random() * 0.65 + 0.25
+        });
+      }
+
+      sparkles = [];
+      for (let i = 0; i < 18; i++) {
+        sparkles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 14 + 8,
+          alpha: Math.random(),
+          da: (Math.random() * 0.02 + 0.008) * (Math.random() > 0.5 ? 1 : -1)
+        });
+      }
+    }
+
+    function drawDiamond(x, y, size, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.lineTo(size * 0.35, -size * 0.35);
+      ctx.lineTo(size, 0);
+      ctx.lineTo(size * 0.35, size * 0.35);
+      ctx.lineTo(0, size);
+      ctx.lineTo(-size * 0.35, size * 0.35);
+      ctx.lineTo(-size, 0);
+      ctx.lineTo(-size * 0.35, -size * 0.35);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(253, 230, 138, ${alpha})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      sparkles.forEach(s => {
+        s.alpha += s.da;
+        if (s.alpha >= 0.85 || s.alpha <= 0.1) s.da *= -1;
+        drawDiamond(s.x, s.y, s.size, Math.max(0.05, s.alpha));
+      });
+
+      orbs.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        for (let j = idx + 1; j < orbs.length; j++) {
+          const p2 = orbs[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(244, 114, 182, ${(1 - dist / 110) * 0.14})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `rgba(${p.color}, 0.85)`;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initEffects();
+    });
+
+    window.onload = () => {
+      resizeCanvas();
+      initEffects();
+      animate();
+    };
+  </script>
+</body>
+</html>
